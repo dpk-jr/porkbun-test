@@ -1,0 +1,32 @@
+name: Porkbun API Test
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Porkbun API
+        run: |
+          echo "=== Ping Test ==="
+          curl -s -w "\nHTTP:%{http_code}" -X POST "https://porkbun.com/api/json/v3/ping" \
+            -H "Content-Type: application/json" \
+            -d '{"apikey":"${{ secrets.PORKBUN_API_KEY }}","secretapikey":"${{ secrets.PORKBUN_SECRET_KEY }}"}'
+          
+          echo ""
+          echo "=== Create MX1 ==="
+          curl -s -w "\nHTTP:%{http_code}" -X POST "https://porkbun.com/api/json/v3/dns/create/brodipek.xyz" \
+            -H "Content-Type: application/json" \
+            -d '{"apikey":"${{ secrets.PORKBUN_API_KEY }}","secretapikey":"${{ secrets.PORKBUN_SECRET_KEY }}","type":"MX","name":"brodipek.xyz","content":"mx1.forwardemail.net","prio":"10"}'
+          
+          echo ""
+          echo "=== Create MX2 ==="
+          curl -s -w "\nHTTP:%{http_code}" -X POST "https://porkbun.com/api/json/v3/dns/create/brodipek.xyz" \
+            -H "Content-Type: application/json" \
+            -d '{"apikey":"${{ secrets.PORKBUN_API_KEY }}","secretapikey":"${{ secrets.PORKBUN_SECRET_KEY }}","type":"MX","name":"brodipek.xyz","content":"mx2.forwardemail.net","prio":"20"}'
+          
+          echo ""
+          echo "=== Create TXT ==="
+          curl -s -w "\nHTTP:%{http_code}" -X POST "https://porkbun.com/api/json/v3/dns/create/brodipek.xyz" \
+            -H "Content-Type: application/json" \
+            -d '{"apikey":"${{ secrets.PORKBUN_API_KEY }}","secretapikey":"${{ secrets.PORKBUN_SECRET_KEY }}","type":"TXT","name":"brodipek.xyz","content":"forward-email=depekjrot@gmail.com"}'
